@@ -71,9 +71,9 @@ img{max-width:100%}
 .destinations{grid-template-columns:repeat(3,1fr)}
 .destination-card{height:430px;border-radius:26px;overflow:hidden;position:relative;background-size:cover;background-position:center;box-shadow:var(--shadow-sm);transition:.25s}
 .destination-card:hover{transform:translateY(-5px)}
-.turkey{background-image:url('https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=85')}
-.greece{background-image:url('https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?auto=format&fit=crop&w=1200&q=85')}
-.egypt{background-image:url('https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1600&q=85')}
+.turkey{background-image:url('/assets/turkey.jpg')}
+.greece{background-image:url('/assets/greece.jpg')}
+.egypt{background-image:url('/assets/egypt.jpg')}
 .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,22,46,.90),rgba(2,22,46,.04) 68%)}
 .card-copy{position:absolute;left:26px;right:26px;bottom:24px;color:#fff}
 .card-copy span{font-size:12px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.16);padding:7px 9px;border-radius:999px}
@@ -182,9 +182,9 @@ footer{background:#071b31;color:#c8d4e0;padding:28px 0}
 .destination-hero .container{position:relative;padding-bottom:70px}
 .destination-hero h1{font-size:clamp(50px,7vw,78px);max-width:780px}
 .destination-hero p{max-width:690px;font-size:18px;line-height:1.75;color:#eaf4ff}
-.turkey-hero{background-image:url('https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1900&q=88')}
-.greece-hero{background-image:url('https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?auto=format&fit=crop&w=1900&q=88')}
-.egypt-hero{background-image:url('https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1600&q=85')}
+.turkey-hero{background-image:url('/assets/turkey.jpg')}
+.greece-hero{background-image:url('/assets/greece.jpg')}
+.egypt-hero{background-image:url('/assets/egypt.jpg')}
 .breadcrumb{display:flex;gap:8px;align-items:center;font-size:13px;color:#cfe0f3}
 .breadcrumb a{color:#fff;text-decoration:none}
 .destination-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -389,7 +389,7 @@ footer{background:#071b31;color:#c8d4e0;padding:28px 0}
 
 .blog-card .link-btn{color:var(--blue)}
 
-@media(max-width:620px){.hero{background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=74')}}
+@media(max-width:620px){.hero{background-image:url('/assets/alvi-hero-desktop.jpg')}}
 
 /* Accessibility and legal footer */
 :where(a,button,input,select,textarea):focus-visible{
@@ -581,7 +581,7 @@ footer{background:#071b31;color:#c8d4e0;padding:28px 0}
 .trust-link{text-decoration:none;color:inherit;transition:.2s}
 .trust-link:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:#b9d7f6}
 .destination-card{height:390px;text-decoration:none;color:inherit;display:block}
-.bulgaria{background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=82')}
+.bulgaria{background-image:url('/assets/alvi-hero-desktop.jpg')}
 .montenegro{background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=82')}
 .europe{background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=82')}
 .destination-badge{position:absolute!important;top:18px;left:18px;z-index:3;background:rgba(255,255,255,.94)!important;color:#0b3766!important;border:0!important;padding:8px 11px!important;border-radius:999px!important;font-size:12px!important;font-weight:900!important;box-shadow:0 8px 22px rgba(0,0,0,.12)}
