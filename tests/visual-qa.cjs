@@ -102,7 +102,7 @@ function contrast(c1,c2){
           await new Promise(r=>setTimeout(r,400));
           const report=await page.evaluate(()=>{
             const style=el=>getComputedStyle(el);
-            const dest=[...document.querySelectorAll('.destination-card')].map(el=>({cls:el.className,bg:style(el).backgroundImage,visible:el.getBoundingClientRect().width>100}));
+            const dest=[...document.querySelectorAll('.destination-card')].map(el=>({cls:el.className,bg:style(el).backgroundImage,lazy:!!el.getAttribute('data-alvi-bg-url'),visible:el.getBoundingClientRect().width>100}));
             const cb=document.querySelector('#callbackPhone');
             const iti=document.querySelector('.callback-form .iti__selected-dial-code');
             const itiReady=typeof window.intlTelInput==='function';
@@ -130,7 +130,7 @@ function contrast(c1,c2){
           check(report.mode===mode,link+' '+viewport.width+' '+mode+' active');
           check(report.scroll<=3,link+' '+viewport.width+' '+mode+' horizontal overflow <=3px ('+report.scroll+')');
           if(mode==='dark'){
-            check(report.dest.every(d=>d.bg!=='none'),link+' '+viewport.width+' destinations retain CSS photography');
+            check(report.dest.every(d=>d.bg!=='none'||d.lazy),link+' '+viewport.width+' destinations retain photography or deferred photo placeholder');
             check(report.imgVisibility.every(v=>v==='visible'),link+' '+viewport.width+' photo elements remain visible');
           }
           if(link==='/'){
