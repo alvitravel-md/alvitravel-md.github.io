@@ -24,10 +24,21 @@ function contrast(c1,c2){
 }
 (async()=>{
   const staticFiles=allHtml(process.cwd()).filter(x=>!/^home-[0-9]/.test(path.basename(x)));
+  const standalone=new Set([
+    'detectivul-digital/index.html',
+    'excursie-cheile-bicazului-lacul-rosu-7-8-noiembrie-2026.html',
+    'credite-foto.html'
+  ]);
   for(const file of staticFiles){
     const html=fs.readFileSync(file,'utf8');
     if(!/<\/head>/i.test(html))continue;
     const id=path.relative(process.cwd(),file);
+    if(standalone.has(id)){
+      // Standalone quiz, archive and photo-credits pages have independent,
+      // intentionally scoped layouts. Do not inject the main-site theme into them.
+      check(/<title[^>]*>[^<]+<\/title>/i.test(html),id+' has a valid standalone page title');
+      continue;
+    }
     check(html.includes('/premium-refresh.css?'),id+' has latest theme stylesheet');
     check(html.includes('/premium-refresh.js?'),id+' has theme script');
     const isBlog=id.startsWith('blog/');
