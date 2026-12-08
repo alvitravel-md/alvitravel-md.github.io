@@ -314,6 +314,7 @@ window.addEventListener('load',applyBookingUrlState);
 
 const pageTranslations={
   en:{
+    'Credite fotografii':'Photo credits','Recenzii selectate din octombrie 2026. Pentru cele mai noi recenzii, consultă Google Maps.':'Selected reviews from October 2026. Visit Google Maps for the latest reviews.',
     "Destinații":"Destinations",
     "Cele mai populare destinații":"Most popular destinations",
     "Explorează destinația →":"Explore destination →",
@@ -364,6 +365,7 @@ const pageTranslations={
     'Limba site-ului':'Site language','Sună AlviTravel':'Call AlviTravel','Vezi recenziile AlviTravel pe Google Maps':'View AlviTravel reviews on Google Maps','Harta AlviTravel':'AlviTravel map','Numele tău':'Your name','Hotel, regim de masă, oraș de plecare etc.':'Hotel, meal plan, departure city, etc.'
   },
   ru:{
+    'Credite fotografii':'Фото и лицензии','Recenzii selectate din octombrie 2026. Pentru cele mai noi recenzii, consultă Google Maps.':'Избранные отзывы за октябрь 2026 года. Актуальные отзывы смотрите в Google Картах.',
     "Destinații":"Направления",
     "Cele mai populare destinații":"Популярные направления",
     "Explorează destinația →":"Открыть направление →",
@@ -1194,3 +1196,22 @@ if(document.readyState==='loading'){
 }else{
   renderGoogleReviewsMarquee();
 }
+
+
+/* Photo credits remain available on every page using the shared footer. */
+(function(){
+ const footer=document.querySelector('footer');
+ if(!footer||footer.querySelector('.photo-credit-link'))return;
+ const target=footer.querySelector('.footer-seo-links')||footer.querySelector('.footer-inner')||footer;
+ const link=document.createElement('a');
+ link.href='/credite-foto.html';link.className='photo-credit-link';
+ link.textContent='Credite fotografii';link.setAttribute('aria-label','Credite și licențe pentru fotografii');
+ target.appendChild(link);
+})();
+
+/* Prevent accidental departure dates in the past; keep date optional. */
+(function(){
+ const today=new Date(), year=today.getFullYear(),month=String(today.getMonth()+1).padStart(2,'0'),day=String(today.getDate()).padStart(2,'0');
+ const minDate=year+'-'+month+'-'+day;
+ for(const id of ['qDate','date']){const el=document.getElementById(id);if(el&&el.type==='date')el.min=minDate;}
+})();

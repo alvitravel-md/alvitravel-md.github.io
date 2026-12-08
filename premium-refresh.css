@@ -464,3 +464,11 @@ body:not(.alvi-crisp-open) #alviCrispDismiss{display:none!important}
    border-radius:20px!important;
  }
 }
+
+/* QA 2026-12-09: readable footer links on dark #071b31 footer */
+footer .footer-nap,footer .footer-nap a,footer .footer-nap span,footer .footer-seo-links a,footer .photo-credit-link{color:#e3eef8!important;opacity:1!important}
+footer .footer-nap a:hover,footer .footer-seo-links a:hover,footer .photo-credit-link:hover{color:#ffffff!important;text-decoration:underline}
+.photo-credit-link{display:inline-flex;align-items:center;min-height:32px;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.photo-attribution{display:block;margin:8px 0 0;font-size:11px;line-height:1.5;color:#53677b}
+.photo-attribution a{color:#14588d;text-decoration:underline}
+#reviews .reviews-snapshot-disclaimer{color:#eaf1f7;font-size:12px;line-height:1.6;text-align:center;margin:12px auto 0;max-width:680px}
