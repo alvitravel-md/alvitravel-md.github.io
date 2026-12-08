@@ -408,6 +408,12 @@ const pageTranslations={
   }
 };
 
+// Country and excursion pages load their curated dictionary before this script.
+if(window.ALVI_DESTINATION_I18N){
+  for(const language of ['en','ru']){
+    Object.assign(pageTranslations[language]||{},window.ALVI_DESTINATION_I18N[language]||{});
+  }
+}
 const originalText=new WeakMap();
 const originalAttrs=new WeakMap();
 
