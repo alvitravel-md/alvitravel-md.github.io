@@ -1215,3 +1215,21 @@ if(document.readyState==='loading'){
  const minDate=year+'-'+month+'-'+day;
  for(const id of ['qDate','date']){const el=document.getElementById(id);if(el&&el.type==='date')el.min=minDate;}
 })();
+
+/* Lazy-load destination card background photos after they approach viewport. */
+(function(){
+  const cards=[...document.querySelectorAll('#destinations .destination-card[data-alvi-bg-url]')];
+  if(!cards.length)return;
+  const load=el=>{
+    const url=el.getAttribute('data-alvi-bg-url');
+    if(!url)return;
+    // URLs are site-authored static paths, never built from user input.
+    el.style.backgroundImage='url("'+url.replace(/["\\]/g,'')+'")';
+    el.removeAttribute('data-alvi-bg-url');
+  };
+  if(!('IntersectionObserver' in window)){cards.forEach(load);return}
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){load(entry.target);observer.unobserve(entry.target)}});
+  },{rootMargin:'400px 0px',threshold:0});
+  cards.forEach(card=>observer.observe(card));
+})();

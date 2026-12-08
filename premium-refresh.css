@@ -472,3 +472,7 @@ footer .footer-nap a:hover,footer .footer-seo-links a:hover,footer .photo-credit
 .photo-attribution{display:block;margin:8px 0 0;font-size:11px;line-height:1.5;color:#53677b}
 .photo-attribution a{color:#14588d;text-decoration:underline}
 #reviews .reviews-snapshot-disclaimer{color:#eaf1f7;font-size:12px;line-height:1.6;text-align:center;margin:12px auto 0;max-width:680px}
+
+/* Delay offscreen destination backgrounds until cards approach the viewport. */
+#destinations .destination-card.turkey,#destinations .destination-card.greece,#destinations .destination-card.egypt{background-image:none}
+#destinations .destination-card[data-alvi-bg-url]{background-color:#183e60}

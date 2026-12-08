@@ -27,7 +27,8 @@ if (location.pathname === '/index.html') {
   <link rel="canonical" href="https://alvitravel.md/" />
   <title>Agenție de turism Chișinău | Vacanțe și excursii | AlviTravel</title>
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="preload" as="image" href="/assets/alvi-hero-desktop.jpg" imagesrcset="/assets/alvi-hero-mobile.jpg 760w, /assets/alvi-hero-desktop.jpg 1600w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/alvi-hero-mobile.jpg" media="(max-width: 700px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/alvi-hero-desktop.jpg" media="(min-width: 701px)" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
@@ -113,7 +114,7 @@ if (location.pathname === '/index.html') {
 <link rel="shortcut icon" href="/brandmark-20261014.ico" type="image/x-icon">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-20261014.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/premium-refresh.css?v=20261209-accessibility">
+<link rel="stylesheet" href="/premium-refresh.css?v=20261209-lazy-backgrounds">
 <link rel="stylesheet" href="/winter-students-teaser.css?v=20261209-1">
 <script src="/winter-students-teaser.js?v=20261209-1" defer></script>
 <script src="/premium-refresh.js?v=20261013-v1" defer></script>
@@ -128,7 +129,7 @@ if (location.pathname === '/index.html') {
 </header>
 
 <main>
-<section class="hero" id="home"><img class="hero-bg" src="/assets/alvi-hero-desktop.jpg" srcset="/assets/alvi-hero-mobile.jpg 760w, /assets/alvi-hero-desktop.jpg 1600w" sizes="100vw" fetchpriority="high" decoding="async" alt=""><div class="hero-overlay"></div><div class="container hero-content">
+<section class="hero" id="home"><picture><source media="(max-width: 700px)" srcset="/assets/alvi-hero-mobile.jpg"><img class="hero-bg" src="/assets/alvi-hero-desktop.jpg" fetchpriority="high" decoding="async" alt=""></picture><div class="hero-overlay"></div><div class="container hero-content">
   <div class="eyebrow">✈ Din 2015 • Chișinău</div>
   <h1>Vacanțe din Chișinău cu <span>AlviTravel</span></h1>
   <p>Turcia • Grecia • Egipt • Excursii cu plecare din Chișinău. Găsim vacanța potrivită pentru bugetul, perioada și stilul tău de călătorie.</p>
@@ -200,15 +201,15 @@ if (location.pathname === '/index.html') {
 <section class="section" id="destinations"><div class="container">
   <div class="section-head"><div><span class="kicker">Destinații populare</span><h2>Cele mai populare destinații</h2></div><p>AlviTravel poate organiza vacanțe oriunde. Alege una dintre destinațiile de mai jos sau cere o ofertă pentru orice alt loc.</p></div>
   <div class="grid destinations destinations-expanded">
-    <a class="destination-card turkey" href="turcia.html"><span class="destination-badge">🇹🇷 ✈️ Zbor din Chișinău</span><div class="shade"></div><div class="card-copy"><span>All Inclusive</span><h3>🇹🇷 Turcia</h3><p>Antalya • Alanya • Kemer • Belek</p><strong class="link-btn">Explorează Turcia →</strong></div></a>
-    <a class="destination-card greece" href="grecia.html"><span class="destination-badge">🇬🇷 ✈️ Zbor din Chișinău</span><div class="shade"></div><div class="card-copy"><span>Soare & mare</span><h3>🇬🇷 Grecia</h3><p>Creta • Halkidiki • Rhodos</p><strong class="link-btn">Explorează Grecia →</strong></div></a>
-    <a class="destination-card egypt" href="egipt.html"><span class="destination-badge">🇪🇬 ✈️ Zbor din Chișinău</span><div class="shade"></div><div class="card-copy"><span>Soare tot anul</span><h3>🇪🇬 Egipt</h3><p>Sharm El Sheikh • Hurghada</p><strong class="link-btn">Explorează Egipt →</strong></div></a>
-    <a class="destination-card" style="background-image:url('/assets/nessebar-bulgaria.jpg')" href="bulgaria.html"><span class="destination-badge">🇧🇬 🚌 / ✈️ din Chișinău</span><div class="shade"></div><div class="card-copy"><span>Mare & familie</span><h3>🇧🇬 Bulgaria</h3><p>Nisipurile de Aur • Sunny Beach • Nessebar</p><strong class="link-btn">Explorează destinația →</strong></div></a>
-    <a class="destination-card" style="background-image:url('/assets/budva-montenegro.jpg')" href="muntenegru.html"><span class="destination-badge">🇲🇪 ✈️ Adriatica</span><div class="shade"></div><div class="card-copy"><span>Mare & munte</span><h3>🇲🇪 Muntenegru</h3><p>Budva • Kotor • Herceg Novi</p><strong class="link-btn">Explorează destinația →</strong></div></a>
-    <a class="destination-card" style="background-image:url('/assets/brasov-romania.jpg')" href="romania.html"><span class="destination-badge">🇷🇴 🚌 / 🚗 aproape</span><div class="shade"></div><div class="card-copy"><span>Munte & city break</span><h3>🇷🇴 România</h3><p>Brașov • Sinaia • București • Constanța</p><strong class="link-btn">Explorează destinația →</strong></div></a>
-    <a class="destination-card" style="background-image:url('/assets/sagrada-barcelona.jpg')" href="spania.html"><span class="destination-badge">🇪🇸 ✈️ City break & mare</span><div class="shade"></div><div class="card-copy"><span>Mediterranean</span><h3>🇪🇸 Spania</h3><p>Barcelona • Costa Brava • Mallorca</p><strong class="link-btn">Explorează destinația →</strong></div></a>
-    <a class="destination-card" style="background-image:url('/assets/amalfi-italy.jpg')" href="italia.html"><span class="destination-badge">🇮🇹 ✈️ Orașe & coastă</span><div class="shade"></div><div class="card-copy"><span>City break & mare</span><h3>🇮🇹 Italia</h3><p>Roma • Amalfi • Sicilia • Milano</p><strong class="link-btn">Explorează destinația →</strong></div></a>
-    <a class="destination-card" style="background-image:url('/assets/eiffel-paris.jpg')" href="franta.html"><span class="destination-badge">🇫🇷 ✈️ City break & Riviera</span><div class="shade"></div><div class="card-copy"><span>Orașe & coastă</span><h3>🇫🇷 Franța</h3><p>Paris • Nisa • Coasta de Azur</p><strong class="link-btn">Explorează destinația →</strong></div></a>
+    <a class="destination-card turkey" data-alvi-bg-url="/assets/turkey.jpg" href="turcia.html"><span class="destination-badge">🇹🇷 ✈️ Zbor din Chișinău</span><div class="shade"></div><div class="card-copy"><span>All Inclusive</span><h3>🇹🇷 Turcia</h3><p>Antalya • Alanya • Kemer • Belek</p><strong class="link-btn">Explorează Turcia →</strong></div></a>
+    <a class="destination-card greece" data-alvi-bg-url="/assets/greece.jpg" href="grecia.html"><span class="destination-badge">🇬🇷 ✈️ Zbor din Chișinău</span><div class="shade"></div><div class="card-copy"><span>Soare & mare</span><h3>🇬🇷 Grecia</h3><p>Creta • Halkidiki • Rhodos</p><strong class="link-btn">Explorează Grecia →</strong></div></a>
+    <a class="destination-card egypt" data-alvi-bg-url="/assets/egypt.jpg" href="egipt.html"><span class="destination-badge">🇪🇬 ✈️ Zbor din Chișinău</span><div class="shade"></div><div class="card-copy"><span>Soare tot anul</span><h3>🇪🇬 Egipt</h3><p>Sharm El Sheikh • Hurghada</p><strong class="link-btn">Explorează Egipt →</strong></div></a>
+    <a class="destination-card" data-alvi-bg-url="/assets/nessebar-bulgaria.jpg" href="bulgaria.html"><span class="destination-badge">🇧🇬 🚌 / ✈️ din Chișinău</span><div class="shade"></div><div class="card-copy"><span>Mare & familie</span><h3>🇧🇬 Bulgaria</h3><p>Nisipurile de Aur • Sunny Beach • Nessebar</p><strong class="link-btn">Explorează destinația →</strong></div></a>
+    <a class="destination-card" data-alvi-bg-url="/assets/budva-montenegro.jpg" href="muntenegru.html"><span class="destination-badge">🇲🇪 ✈️ Adriatica</span><div class="shade"></div><div class="card-copy"><span>Mare & munte</span><h3>🇲🇪 Muntenegru</h3><p>Budva • Kotor • Herceg Novi</p><strong class="link-btn">Explorează destinația →</strong></div></a>
+    <a class="destination-card" data-alvi-bg-url="/assets/brasov-romania.jpg" href="romania.html"><span class="destination-badge">🇷🇴 🚌 / 🚗 aproape</span><div class="shade"></div><div class="card-copy"><span>Munte & city break</span><h3>🇷🇴 România</h3><p>Brașov • Sinaia • București • Constanța</p><strong class="link-btn">Explorează destinația →</strong></div></a>
+    <a class="destination-card" data-alvi-bg-url="/assets/sagrada-barcelona.jpg" href="spania.html"><span class="destination-badge">🇪🇸 ✈️ City break & mare</span><div class="shade"></div><div class="card-copy"><span>Mediterranean</span><h3>🇪🇸 Spania</h3><p>Barcelona • Costa Brava • Mallorca</p><strong class="link-btn">Explorează destinația →</strong></div></a>
+    <a class="destination-card" data-alvi-bg-url="/assets/amalfi-italy.jpg" href="italia.html"><span class="destination-badge">🇮🇹 ✈️ Orașe & coastă</span><div class="shade"></div><div class="card-copy"><span>City break & mare</span><h3>🇮🇹 Italia</h3><p>Roma • Amalfi • Sicilia • Milano</p><strong class="link-btn">Explorează destinația →</strong></div></a>
+    <a class="destination-card" data-alvi-bg-url="/assets/eiffel-paris.jpg" href="franta.html"><span class="destination-badge">🇫🇷 ✈️ City break & Riviera</span><div class="shade"></div><div class="card-copy"><span>Orașe & coastă</span><h3>🇫🇷 Franța</h3><p>Paris • Nisa • Coasta de Azur</p><strong class="link-btn">Explorează destinația →</strong></div></a>
   </div>
 </div></section>
 <section class="section soft excursions-section" id="excursions"><div class="container">
@@ -352,7 +353,7 @@ if (location.pathname === '/index.html') {
 <footer><div class="container footer-inner"><div class="brand footer-brand"><img class="brand-logo-img" src="/logo.png?v=20261014" alt="AlviTravel" width="52" height="52"><span>AlviTravel</span></div><div class="footer-nap"><a href="tel:+37360884446">+373 60 884 446</a><span>Str. Alexandru cel Bun 7, of. 410, Chișinău</span></div><nav class="footer-seo-links" aria-label="Linkuri utile"><a href="/agentie-turism-chisinau.html">Agenție de turism Chișinău</a><a href="/vacante-din-chisinau.html">Vacanțe din Chișinău</a><a href="/excursii-din-chisinau.html">Excursii din Chișinău</a><a href="/destinatii.html">Destinații</a><a href="/blog/vacanta-bulgaria-din-chisinau.html">Ghid Bulgaria</a><a href="/blog/city-break-europa-din-chisinau.html">City break Europa</a><a href="/blog/unde-mergem-in-vacanta-din-chisinau.html">Unde mergem în vacanță în 2026</a></nav><p>© <span id="year"></span> AlviTravel. Toate drepturile rezervate.</p></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.12.2/build/js/intlTelInput.min.js"></script>
 <script src="/lead-config.js?v=20261010-1"></script>
-<script src="/script.js?v=20261209-photos-footer"></script>
+<script src="/script.js?v=20261209-lazy-backgrounds"></script>
 <script src="/callback-popup.js?v=20261026-verified-3" defer></script>
 </body>
 </html>
