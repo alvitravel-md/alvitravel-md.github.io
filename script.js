@@ -110,45 +110,47 @@ document.querySelectorAll('.service-prefill').forEach(btn=>btn.addEventListener(
 const callbackForm=document.getElementById('callbackForm');
 callbackForm?.addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!callbackForm.reportValidity()) return;
+  if(!callbackForm.reportValidity())return;
   const phone=getInternationalPhone('callbackPhone',callbackPhoneIti);
   const endpoint=(window.ALVI_LEAD_ENDPOINT||'').trim();
   const button=callbackForm.querySelector('button[type="submit"]');
   const small=callbackForm.querySelector('small');
-  if(!phone||!endpoint) return;
-  if(button){button.disabled=true;button.textContent='Se trimite…';}
+  if(!phone){if(small)small.textContent='Verifică numărul de telefon.';return}
+  const whatsapp='https://wa.me/37368004449?text='+encodeURIComponent(
+    'Bună ziua, AlviTravel! Vă rog să mă sunați la '+phone+'.');
+  const offerDirectConfirmation=()=>{
+    if(small){
+      small.replaceChildren(document.createTextNode('Nu putem confirma automat primirea solicitării. Pentru siguranță, '));
+      const link=document.createElement('a');link.href=whatsapp;link.target='_blank';link.rel='noopener';
+      link.textContent='confirmă pe WhatsApp ↗';link.style.textDecoration='underline';
+      small.append(link,document.createTextNode(' sau sună la 060 88 44 46.'));
+    }
+    if(button){button.disabled=true;button.textContent='Confirmă prin WhatsApp ↓'}
+    trackEvent('callback_confirmation_required',{source:'homepage'});
+  };
+  if(!endpoint){offerDirectConfirmation();return}
+  if(button){button.disabled=true;button.textContent='Se verifică…'}
   try{
     const payload=new URLSearchParams({
-      siteKey:'alvitravel-web-2026',
-      name:'Solicitare apel',
-      phone,
-      destination:'',
-      date:'',
-      adults:'0',
-      children:'0',
-      childAges:'',
-      budget:'',
-      message:'Solicitare apel',
-      source:'callback-homepage'
+      siteKey:'alvitravel-web-2026',name:'Solicitare apel',phone,
+      destination:'',date:'',adults:'0',children:'0',childAges:'',budget:'',
+      message:'Solicitare apel',source:'callback-homepage'
     });
-    await fetch(endpoint,{
-      method:'POST',
-      mode:'no-cors',
+    const response=await fetch(endpoint,{
+      method:'POST',mode:'no-cors',
       headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
-      body:payload.toString(),
-      keepalive:true
+      body:payload.toString(),keepalive:true
     });
+    // Cross-origin opaque responses do NOT confirm that Apps Script saved a lead.
+    if(!response||response.type==='opaque'||response.status===0){offerDirectConfirmation();return}
+    if(!response.ok)throw Error('Server: '+response.status);
     callbackForm.reset();
-    if(button) button.textContent='Trimis ✓';
-    if(small) small.textContent='Numărul a fost trimis. Te contactăm cât mai curând.';
+    if(button){button.disabled=false;button.textContent='Trimis și confirmat ✓'}
+    if(small)small.textContent='Cererea de apel a fost confirmată de server.';
     trackEvent('callback_saved',{source:'homepage'});
-    setTimeout(()=>{
-      if(button){button.disabled=false;button.textContent='Vreau să fiu sunat';}
-    },2200);
   }catch(err){
-    console.error('Callback endpoint unavailable',err);
-    if(button){button.disabled=false;button.textContent='Încearcă din nou';}
-    if(small) small.textContent='Nu am putut trimite numărul. Încearcă din nou.';
+    if(button){button.disabled=false;button.textContent='Încearcă din nou'}
+    if(small)small.textContent='Cererea nu a fost confirmată. Încearcă din nou sau contactează-ne pe WhatsApp: '+phone+'.';
     trackEvent('callback_save_error',{source:'homepage'});
   }
 });
@@ -264,14 +266,16 @@ bookingForm?.addEventListener('submit',async e=>{
       budget,message,source
     });
     try{
-      await fetch(endpoint,{
+      const response=await fetch(endpoint,{
         method:'POST',
         mode:'no-cors',
         headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
         body:payload.toString(),
         keepalive:true
       });
-      trackEvent('lead_saved',{destination});
+      // The static site cannot verify delivery from an opaque response.
+      if(response&&response.ok&&response.type!=='opaque') trackEvent('lead_saved',{destination});
+      else trackEvent('lead_delivery_unconfirmed',{destination});
     }catch(err){
       console.error('Lead endpoint unavailable',err);
       trackEvent('lead_save_error',{destination});
@@ -310,6 +314,18 @@ window.addEventListener('load',applyBookingUrlState);
 
 const pageTranslations={
   en:{
+    "Destinații":"Destinations",
+    "Cele mai populare destinații":"Most popular destinations",
+    "Explorează destinația →":"Explore destination →",
+    "Creta • Vacanță la mare":"Crete • Beach holidays",
+    "Te sunăm noi":"We call you",
+    "Nu trimitem datele fără confirmarea ta.":"We only use your details after you confirm.",
+    "Apasă butonul pentru a solicita apelul. Dacă nu putem confirma primirea, folosește WhatsApp.":"Submit a call request. If we cannot confirm receipt, use WhatsApp.",
+    "Introdu numărul, iar noi îți pregătim cererea de apel. O confirmi în formular înainte ca datele să fie folosite.":"Leave your number to request a call. If automated receipt cannot be confirmed, use WhatsApp or call us.",
+    "Pentru confirmarea recepționării, trimite solicitarea prin WhatsApp sau email ori sună-ne. Cererea nu este rezervare confirmată.":"To confirm receipt, send the request via WhatsApp or email, or call us. This is not a confirmed booking.",
+    "Când? 🔒":"When? 🔒",
+    "Ce preț? 🔒":"What price? 🔒",
+    "REVEAL SĂPTĂMÂNA VIITOARE":"COMING SOON",
     "Excursii care merită trăite":"Day trips worth experiencing",
     "Vacanțe alese pentru tine":"Handpicked holidays for you",
     "Solicită oferta":"Request a quote",
@@ -348,6 +364,16 @@ const pageTranslations={
     'Limba site-ului':'Site language','Sună AlviTravel':'Call AlviTravel','Vezi recenziile AlviTravel pe Google Maps':'View AlviTravel reviews on Google Maps','Harta AlviTravel':'AlviTravel map','Numele tău':'Your name','Hotel, regim de masă, oraș de plecare etc.':'Hotel, meal plan, departure city, etc.'
   },
   ru:{
+    "Destinații":"Направления",
+    "Cele mai populare destinații":"Популярные направления",
+    "Explorează destinația →":"Открыть направление →",
+    "Creta • Vacanță la mare":"Крит • Пляжный отдых",
+    "Apasă butonul pentru a solicita apelul. Dacă nu putem confirma primirea, folosește WhatsApp.":"Отправьте запрос на звонок. Если получение не подтвердится, воспользуйтесь WhatsApp.",
+    "Introdu numărul, iar noi îți pregătim cererea de apel. O confirmi în formular înainte ca datele să fie folosite.":"Оставьте номер для обратного звонка. Если подтверждение недоступно, используйте WhatsApp или позвоните нам.",
+    "Pentru confirmarea recepționării, trimite solicitarea prin WhatsApp sau email ori sună-ne. Cererea nu este rezervare confirmată.":"Для подтверждения отправьте запрос в WhatsApp или по электронной почте либо позвоните. Это ещё не бронирование.",
+    "Când? 🔒":"Когда? 🔒",
+    "Ce preț? 🔒":"Цена? 🔒",
+    "REVEAL SĂPTĂMÂNA VIITOARE":"СКОРО",
     "Excursii care merită trăite":"Экскурсии, которые стоит посетить",
     "Vacanțe alese pentru tine":"Отдых, подобранный для вас",
     "Solicită oferta":"Запросить предложение",
